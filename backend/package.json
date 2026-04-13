@@ -1,0 +1,17 @@
+{
+  "name": "women-safety-backend",
+  "version": "1.0.0",
+  "description": "Women Safety IoT Project",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Neha",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "nodemailer": "^8.0.4",
+    "twilio": "^5.13.1"
+  }
+}

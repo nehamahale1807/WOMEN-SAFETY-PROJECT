@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Women Safety Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <!-- Logo -->
+        <div class="nav-logo" onclick="showSection('dashboard')">
+            <h2>🚨 Safety<span>App</span></h2>
+        </div>
+
+        <!-- Search Bar (The "Amazon/Flipkart" Essential) -->
+        <!-- <div class="nav-search">
+            <input type="text" placeholder="Search for safety tools, guides, or contacts...">
+            <button type="button">🔍</button>
+        </div> -->
+
+        <!-- Navigation Links -->
+        <div class="nav-links">
+            <a onclick="showSection('dashboard')" class="nav-item">
+                <span class="icon">🏠 </span>
+                <span class="text">Home</span>
+            </a>
+            <a onclick="showSection('contacts')" class="nav-item">
+                <span class="icon">👥 </span>
+                <span class="text">Contacts</span>
+            </a>
+            <a onclick="showSection('settings')" class="nav-item">
+                <span class="icon">⚙️ </span>
+                <span class="text">Settings</span>
+            </a>
+            
+            <!-- Auth Buttons -->
+            <div class="auth-buttons">
+                <button class="btn-login" onclick="showSection('login')">Login</button>
+                <button class="btn-signup" onclick="showSection('signup')">Sign Up</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- MAIN CONTENT WRAPPER -->
+<main class="main-content">
+
+    <!-- DASHBOARD SECTION -->
+    <div id="dashboard" class="section active">
+        <header class="section-header">
+            <div>
+                <h1>Women Safety Dashboard</h1>
+                <p>Real-time protection & emergency monitoring</p>
+            </div>
+            <div id="status" class="status-badge safe">Status: Secure</div>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Emergency Actions -->
+            <div class="card emergency-card">
+                <h3>🚨 Emergency Actions</h3><br>
+                <p>Pressing the button will notify all contacts and start recording.</p>
+                <div class="button-group">
+                    <button onclick="sendAlert()" class="alert-btn">SEND SOS ALERT</button>
+                    <button onclick="cancelAlert()" class="safe-btn">I'M SAFE NOW</button>
+                </div>
+            </div>
+
+            <!-- Live Location -->
+            <div class="card map-card">
+                <div class="card-header">
+                    <h3>📍 Live Location</h3><br>
+                    <span class="live-indicator">LIVE</span>
+                </div>
+                <iframe id="map" src="about:blank"></iframe>
+            </div>
+
+            <!-- Camera Feed -->
+            <div class="card camera-card">
+                <h3>📷 Security Feed</h3><br>
+                <div class="video-container">
+                    <video id="camera" autoplay></video>
+                </div>
+                <div class="button-group">
+                    <button class="secondary-btn" onclick="captureImage()">Capture Evidence</button>
+                </div>
+                <canvas id="snapshot-canvas" style="display:none;"></canvas>
+                <img id="snapshot" class="preview-img">
+            </div>
+
+            <!-- Quick Stats/Info -->
+            <div class="card info-card">
+                <h3>🛡️ Safety Tips</h3><br>
+                <ul class="tips-list">
+                    <li>Keep your GPS enabled at all times.</li>
+                    <li>Ensure your "Home" contact is updated.</li>
+                    <li>Double-tap power button for silent SOS.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUTH SECTIONS (LOGIN/SIGNUP) -->
+    <div id="login" class="section auth-section">
+        <div class="auth-card">
+            <h2>Welcome Back</h2>
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" placeholder="name@example.com">
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" placeholder="••••••••">
+            </div>
+            <button class="primary-btn" onclick="alert('Login Successful')">Sign In</button>
+        </div>
+    </div>
+
+    <!-- SIGNUP SECTION -->
+    <div id="signup" class="section auth-section">
+        <div class="auth-card">
+            <h2>Create Account</h2>
+            <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 14px;">
+                Join us to stay protected and connected.
+            </p>
+
+            <!-- Name Field -->
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" placeholder="Jane Doe">
+            </div>
+
+            <!-- Email Field -->
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" placeholder="name@example.com">
+            </div>
+
+            <!-- Password Field -->
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" placeholder="••••••••">
+            </div>
+
+            <!-- Action Button -->
+            <button class="primary-btn" onclick="alert('Account Created Successfully')">
+                Create Account
+            </button>
+
+            <!-- Footer Link (Optional) -->
+            <p style="margin-top: 20px; font-size: 13px; text-align: center;">
+                Already have an account? 
+                <a onclick="showSection('login')" style="color: var(--primary); cursor: pointer; font-weight: 600;">Sign In</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- SETTINGS & CONTACTS (Clean Lists) -->
+    <div id="settings" class="section">
+        <div class="card wide-card">
+            <h2>App Settings ⚙️</h2>
+            <div class="setting-item">
+                <span>Dark Mode</span>
+                <label class="switch">
+                    <input type="checkbox" id="darkMode" onchange="toggleDarkMode()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="setting-item">
+                <span>Alert Sound</span>
+                <select class="custom-select" onchange="changeSound(this.value)">
+                    <option value="beep">Standard Beep</option>
+                    <option value="siren">Emergency Siren</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div id="contacts" class="section">
+        <div class="card wide-card">
+            <div class="section-header">
+                <div>
+                    <h2>Emergency Contacts 📱</h2>
+                    <p>Manage the people who will be alerted in an emergency.</p>
+                </div>
+            </div>
+
+            <div class="contact-input-area">
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" id="name" placeholder="e.g. Brother, Mom, Police">
+                    </div>
+                    <div class="input-group">
+                        <label>Phone Number</label>
+                        <input type="text" id="phone" placeholder="+1 234 567 890">
+                    </div>
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" id="email" placeholder="example@gmail.com">
+                    </div>
+                </div>
+                <button onclick="addContact()" class="add-btn">
+                    <span>➕</span> Add Contact
+                </button>
+            </div>
+
+            <div class="divider"></div>
+
+            <h3>Active Contacts</h3>
+            <div id="contactList" class="contact-display-grid">
+                </div>
+        </div>
+    </div>
+</div>
+
+</main>
+
+<div class="siren-container">
+    <button class="siren-button" onclick="playSiren()">
+        <span class="icon">🚨</span> Alert Siren
+    </button>
+</div>
+
+<audio id="siren" src="../assets/siren.mp3"></audio>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
